@@ -36,48 +36,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Accueil')),
-      drawer: Drawer(
-        child: ListView(
-          children: [
-            const DrawerHeader(
-              child: Text("Coursup", style: TextStyle(fontSize: 30)),
-            ),
-            ListTile(
-              leading: const Icon(Icons.check_circle),
-              title: const Text("Terminés"),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/termines');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.delete),
-              title: const Text("Supprimés"),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/supprimes');
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.calendar_month),
-              title: const Text("Calendrier"),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/calendrier');
-              },
-            ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.settings),
-              title: const Text("Paramètres"),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.pushNamed(context, '/parametres');
-              },
-            ),
-          ],
-        ),
-      ),
+      drawer: const MenuLateral(),
       body: Center(
         child: _isLoading
             ? const CircularProgressIndicator()
