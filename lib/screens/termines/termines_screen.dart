@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:coursup/models/evaluation.dart';
 import 'package:coursup/services/fake_evaluation_service.dart';
 import 'package:coursup/widgets/evaluation_carte.dart';
-
+import 'package:coursup/widgets/menu_lateral.dart';
 class TerminesScreen extends StatefulWidget {
   const TerminesScreen({super.key});
 
@@ -24,7 +24,8 @@ class _TerminesScreenState extends State<TerminesScreen> {
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        travaux = data.where((e) => e.rendu && !e.supprime).toList();
+       
+        travaux = data.where((e) => e.estTermine && !e.supprime).toList();
       }
       );
     }
@@ -36,6 +37,7 @@ class _TerminesScreenState extends State<TerminesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Terminés')),
+      drawer: const MenuLateral(),
       body:Center(
         child: _isLoading
             ? const CircularProgressIndicator()
