@@ -68,7 +68,7 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
           SegmentedButton<TypeEvaluation>(
             segments: const [
                ButtonSegment(
-                  value: TypeEvaluation.projet, label: Text('Projet')
+                  value: TypeEvaluation.devoir, label: Text('Devoir')
                   ),
               ButtonSegment(
                   value: TypeEvaluation.projet, label: Text('Projet')
@@ -89,6 +89,7 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
             maxLines: 3,
             decoration: const InputDecoration(labelText: 'Description'),
           ),
+          if (_type == TypeEvaluation.devoir)
           TextField(
             controller: _salle,
             decoration: const InputDecoration(labelText: 'Salle'),
