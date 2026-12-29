@@ -11,6 +11,10 @@ class FormulaireScreen extends StatefulWidget {
 // ce qu'on doit taper 
 class _FormulaireScreenState extends State<FormulaireScreen> {
   final _nom = TextEditingController();
+  final _matiere = TextEditingController();
+  final _description = TextEditingController();
+  final _salle = TextEditingController();
+
   TypeEvaluation _type = TypeEvaluation.devoir;
   DateTime? _date;
   TimeOfDay? _heure;
@@ -45,7 +49,9 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       type: _type,
       titre: _nom.text.trim(),
-      matiere: '',
+      matiere: _matiere.text.trim(),
+      description: _description.text.trim(),
+      salle: _type == TypeEvaluation.devoir ? _salle.text.trim() : '',
       date: DateTime(_date!.year, _date!.month, _date!.day, _heure!.hour, _heure!.minute),
     )
     );
@@ -61,8 +67,8 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
         children: [
           SegmentedButton<TypeEvaluation>(
             segments: const [
-              ButtonSegment(
-                  value: TypeEvaluation.devoir, label: Text('Devoir')
+               ButtonSegment(
+                  value: TypeEvaluation.projet, label: Text('Projet')
                   ),
               ButtonSegment(
                   value: TypeEvaluation.projet, label: Text('Projet')
@@ -74,6 +80,18 @@ class _FormulaireScreenState extends State<FormulaireScreen> {
           TextField(
             controller: _nom,
             decoration: const InputDecoration(labelText: 'Nom'),
+          ),
+          TextField(
+            controller: _matiere,
+            decoration: const InputDecoration(labelText: 'Matière'),
+          ),TextField(
+            controller: _description,
+            maxLines: 3,
+            decoration: const InputDecoration(labelText: 'Description'),
+          ),
+          TextField(
+            controller: _salle,
+            decoration: const InputDecoration(labelText: 'Salle'),
           ),
           ListTile(
             leading: const Icon(Icons.calendar_today),
