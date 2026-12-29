@@ -165,6 +165,10 @@ class _DetailScreenState extends State<DetailScreen> {
             onPressed: () => Navigator.pop(dialogContext, false),
             child: const Text("Annuler"),
           ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text("Oui"),
+          ),
         ],
       ),
     );
@@ -221,7 +225,12 @@ class _DetailScreenState extends State<DetailScreen> {
                 ),
               ),
 
-              ElevatedButton.icon(onPressed: supprimerEvaluation, icon: const Icon(Icons.delete_outline), label: const Text("Supprimer"), style: ElevatedButton.styleFrom(foregroundColor: Colors.red),)
+              ElevatedButton.icon(
+                onPressed: supprimerEvaluation,
+                icon: const Icon(Icons.delete_outline),
+                label: const Text("Supprimer"),
+                style: ElevatedButton.styleFrom(foregroundColor: Colors.red),
+              ),
             ],
           ),
         ),

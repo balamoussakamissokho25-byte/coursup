@@ -1,7 +1,7 @@
-import 'package:coursup/models/evaluation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:coursup/services/fake_evaluation_service.dart';
-
+import '../../models/evaluation.dart';
+import '../../services/fake_evaluation_service.dart';
+import '../../widgets/evaluation_carte.dart';
 import '../../widgets/menu_lateral.dart';
 
 class AccueilScreen extends StatefulWidget {
@@ -12,22 +12,33 @@ class AccueilScreen extends StatefulWidget {
 }
 
 class _AccueilScreenState extends State<AccueilScreen> {
-  List<Evaluation> evaluations = [];
+  List<Evaluation> travaux = [];
+  bool _isLoading = true;
+  bool _erreur = false;
 
   @override
   void initState() {
     super.initState();
-    chargerEvaluations();
+    _charger();
   }
 
-  Future<void> chargerEvaluations() async {
-    final data = await evaluationService.lister();
-
-    if (!mounted) return;
-
-    setState(() {
-      evaluations = data.where((e) => !e.supprime).toList();
-    });
+  Future<void> _charger() async {
+    try {
+      final data = await evaluationService.lister();
+      if (!mounted) return;
+      setState(() {
+        travaux = data.where((e) => !e.supprime).toList();
+        _isLoading = false;
+        _erreur = false;
+      });
+    } catch (e) {
+      debugPrint('$e');
+      if (!mounted) return;
+      setState(() {
+        _isLoading = false;
+        _erreur = true;
+      });
+    }
   }
 
   @override
@@ -36,41 +47,32 @@ class _AccueilScreenState extends State<AccueilScreen> {
       appBar: AppBar(title: const Text('Accueil')),
       drawer: const MenuLateral(),
       body: Center(
-        child: ListView.builder(
-          itemCount: evaluations.length,
-          itemBuilder: (context, index) => Card(
-            child: InkWell(
-              onTap: () async {
-                await Navigator.pushNamed(
-                  context,
-                  '/detail',
-                    arguments: evaluations[index],
-                );
-
-                await chargerEvaluations();
-              },
-              child: Column(
-                children: [
-                  Text(
-                    evaluations[index].type == TypeEvaluation.devoir
-                        ? "Devoir"
-                        : "Projet",
+        child: _isLoading
+            ? const CircularProgressIndicator()
+            : _erreur
+                ? const Text('Impossible de charger les données')
+                : ListView.builder(
+                    itemCount: travaux.length,
+                    itemBuilder: (context, index) {
+                      final travail = travaux[index];
+                      return EvaluationCarte(
+                        evaluation: travail,
+                        onTap: () async {
+                          await Navigator.pushNamed(
+                            context,
+                            '/detail',
+                            arguments: travail,
+                          );
+                          _charger();
+                        },
+                      );
+                    },
                   ),
-                  Text(evaluations[index].titre),
-                  Text(evaluations[index].matiere),
-                  Text(
-                    'Echéance : ${evaluations[index].date.day}/${evaluations[index].date.month}/${evaluations[index].date.year}',
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           await Navigator.pushNamed(context, '/formulaire');
-          await chargerEvaluations();
+          _charger();
         },
         child: const Icon(Icons.add),
       ),
