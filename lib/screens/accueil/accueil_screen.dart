@@ -1,5 +1,4 @@
 import 'package:coursup/models/evaluation.dart';
-import 'package:coursup/screens/detail/detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:coursup/services/fake_evaluation_service.dart';
 
