@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<uses-permission android:name="android.permission.INTERNET"/>// donne a l'application de droit d'utiliser internet sur androit
     <application
         android:label="coursup"
         android:name="${applicationName}"
