@@ -13,7 +13,7 @@ class EvaluationCarte extends StatelessWidget {
     Color fond = Colors.white;
     Color bordure = Colors.grey;
 
-    if (evaluation.estTermine) {
+    if (evaluation.rendu) {
       fond = Couleurs.vertClair;
       bordure = Couleurs.vert;
     } else if (evaluation.estUrgent) {
