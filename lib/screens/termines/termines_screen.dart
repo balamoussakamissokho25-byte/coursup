@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:coursup/models/evaluation.dart';
 import 'package:coursup/services/fake_evaluation_service.dart';
 import 'package:coursup/widgets/evaluation_carte.dart';
+import '../../widgets/menu_lateral.dart';
 
 class TerminesScreen extends StatefulWidget {
   const TerminesScreen({super.key});
@@ -36,6 +37,7 @@ class _TerminesScreenState extends State<TerminesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Terminés')),
+      drawer: const MenuLateral(),
       body:Center(
         child: _isLoading
             ? const CircularProgressIndicator()
